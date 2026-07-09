@@ -1,0 +1,345 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial,Helvetica,sans-serif;
+    color:#fff;
+}
+
+body{
+    background:url("../img/fundo.png") center center no-repeat;
+    background-size:110%;
+    animation:fundo 30s ease-in-out infinite alternate;
+}
+
+/* Escurece o fundo */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    z-index:-5;
+}
+
+/* Fundo se movendo */
+@keyframes fundo{
+
+    0%{
+        background-position:center center;
+        background-size:110%;
+    }
+
+    100%{
+        background-position:center top;
+        background-size:120%;
+    }
+
+}
+
+/* =======================
+        NÉVOA
+==========================*/
+
+.nevoa{
+
+    position:fixed;
+
+    width:220%;
+    height:220%;
+
+    left:-60%;
+    top:-60%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,255,255,.12) 0%,
+    transparent 60%);
+
+    filter:blur(90px);
+
+    animation:nevoa 35s linear infinite;
+
+    pointer-events:none;
+
+    z-index:-3;
+
+}
+
+.nevoa2{
+
+    opacity:.45;
+
+    animation-duration:45s;
+
+    animation-direction:reverse;
+
+}
+
+@keyframes nevoa{
+
+    0%{
+
+        transform:translate(-8%,-5%) rotate(0deg);
+
+    }
+
+    50%{
+
+        transform:translate(8%,5%) rotate(180deg);
+
+    }
+
+    100%{
+
+        transform:translate(-8%,-5%) rotate(360deg);
+
+    }
+
+}
+
+/* =======================
+        CHUVA
+==========================*/
+
+.rain{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:-2;
+
+}
+
+.drop{
+
+    position:absolute;
+
+    top:-120px;
+
+    width:2px;
+
+    height:90px;
+
+    background:
+    linear-gradient(
+        transparent,
+        rgba(255,255,255,.75)
+    );
+
+    animation:rain linear infinite;
+
+}
+
+@keyframes rain{
+
+    from{
+
+        transform:translateY(-120px);
+
+    }
+
+    to{
+
+        transform:translateY(110vh);
+
+    }
+
+}
+
+/* =======================
+        ENTRADA
+==========================*/
+
+.entrada{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#000;
+
+    z-index:999;
+
+    cursor:pointer;
+
+    transition:.8s;
+
+}
+
+.entrada h2{
+
+    font-size:34px;
+
+    letter-spacing:6px;
+
+    text-shadow:0 0 25px white;
+
+}
+
+/* =======================
+      CONTEÚDO
+==========================*/
+
+.container{
+
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+.perfil{
+
+    width:170px;
+    height:170px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid rgba(255,255,255,.7);
+
+    box-shadow:0 0 35px rgba(255,255,255,.35);
+
+    margin-bottom:18px;
+
+}
+
+h1{
+
+    font-size:85px;
+
+    letter-spacing:7px;
+
+    text-shadow:0 0 25px rgba(255,255,255,.4);
+
+}
+
+p{
+
+    font-size:30px;
+
+    letter-spacing:6px;
+
+    margin-bottom:25px;
+
+}
+
+/* =======================
+      BOTÕES
+==========================*/
+
+.links{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.social{
+
+    width:70px;
+    height:70px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(14px);
+
+    transition:.35s;
+
+}
+
+.social i{
+
+    color:#fff;
+
+    font-size:34px;
+
+}
+
+.social:hover{
+
+    transform:translateY(-7px);
+
+    background:rgba(255,255,255,.18);
+
+    box-shadow:0 0 25px rgba(255,255,255,.25);
+
+}
+
+/* =======================
+      CELULAR
+==========================*/
+
+@media(max-width:700px){
+
+.perfil{
+
+width:130px;
+height:130px;
+
+}
+
+h1{
+
+font-size:55px;
+
+}
+
+p{
+
+font-size:22px;
+
+}
+
+.social{
+
+width:60px;
+height:60px;
+
+}
+
+}
